@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.12.0'
+}
+
+group = 'com.example.aqa'
+version = '1.0-SNAPSHOT'
+
+def allureVersion = '2.35.2'
+def allureCliVersion = '2.42.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
+    testImplementation "io.qameta.allure:allure-junit5:${allureVersion}"
+    testImplementation 'org.slf4j:slf4j-api:2.0.13'
+    testRuntimeOnly 'ch.qos.logback:logback-classic:1.5.33'
+}
+
+allure {
+    version = allureCliVersion
+    adapter {
+        autoconfigure = true
+        aspectjweaver = true
+        frameworks {
+            junit5 {
+                adapterVersion = allureVersion
+            }
+        }
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
+    finalizedBy tasks.named('allureReport')
+
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+        showExceptions true
+        showCauses true
+        showStackTraces true
+    }
+}
