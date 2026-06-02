@@ -15,6 +15,11 @@
 ```bash
 .\gradlew.bat clean test allureReport --rerun-tasks --continue
 ```
+## Быстрый запуск (macOS/Linux)
+
+```bash
+./gradlew clean test allureReport --rerun-tasks --continue
+```
 
 Что это делает:
 - всегда прогоняет тесты заново (`--rerun-tasks`);
@@ -28,8 +33,16 @@
 
 Важно: не открывайте `index.html` через `file://` (двойной клик). Открывайте отчёт через сервер:
 
+## Отчет (Windows)
+
 ```bash
 .\gradlew.bat allureServe
+```
+
+## Отчет (macOS/Linux)
+
+```bash
+./gradlew allureServe
 ```
 
 ## Логи и падения
