@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,7 +21,11 @@ public abstract class BaseUiTest {
     @BeforeEach
     void setUpDriver() {
         log.info("Starting Chrome WebDriver");
-        driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        // uitestingplayground.com is http-only; without this Chrome may show
+        // the "site doesn't support a secure connection" page instead of the test page
+        options.addArguments("--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable");
+        driver = new ChromeDriver(options);
         driver.manage().window().maximize();
     }
 
