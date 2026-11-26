@@ -1,54 +1,54 @@
 # AQA UI Test Playground
 
-Автотесты UI для http://www.uitestingplayground.com на Java + Selenium + JUnit + Allure.
+UI tests for http://www.uitestingplayground.com written with Java + Selenium + JUnit + Allure.
 
-## Требования
+## Requirements
 
 - JDK 21
 - Google Chrome
-- Интернет к `uitestingplayground.com`
+- Internet access to `uitestingplayground.com`
 
-`chromedriver` ставить не нужно: Selenium Manager скачает его сам.
+You don't need to install `chromedriver`: Selenium Manager downloads it automatically.
 
-## Быстрый запуск (Windows)
+## Quick start (Windows)
 
 ```bash
 .\gradlew.bat clean test allureReport --rerun-tasks --continue
 ```
-## Быстрый запуск (macOS/Linux)
+## Quick start (macOS/Linux)
 
 ```bash
 ./gradlew clean test allureReport --rerun-tasks --continue
 ```
 
-Что это делает:
-- всегда прогоняет тесты заново (`--rerun-tasks`);
-- продолжает сборку даже если есть упавшие тесты (`--continue`);
-- собирает Allure HTML-отчёт.
+What this does:
+- always reruns the tests (`--rerun-tasks`);
+- keeps the build going even if some tests fail (`--continue`);
+- builds the Allure HTML report.
 
-## Где смотреть отчёт
+## Where to find the report
 
-- Сырые данные: `build/allure-results/`
+- Raw data: `build/allure-results/`
 - HTML: `build/reports/allure-report/allureReport/`
 
-Важно: не открывайте `index.html` через `file://` (двойной клик). Открывайте отчёт через сервер:
+Important: don't open `index.html` via `file://` (double-click). Open the report through a server:
 
-## Отчет (Windows)
+## Report (Windows)
 
 ```bash
 .\gradlew.bat allureServe
 ```
 
-## Отчет (macOS/Linux)
+## Report (macOS/Linux)
 
 ```bash
 ./gradlew allureServe
 ```
 
-## Логи и падения
+## Logs and failures
 
-- Лог запуска: `build/logs/test.log`
-- При падении теста в Allure прикладываются:
-  - скриншот;
-  - URL и title страницы;
-  - текст ошибки и stack trace.
+- Run log: `build/logs/test.log`
+- When a test fails, the following is attached to Allure:
+  - a screenshot;
+  - the page URL and title;
+  - the error message and stack trace.
