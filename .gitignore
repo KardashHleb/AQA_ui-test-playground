@@ -1,9 +1,7 @@
 .gradle/
 build/
 out/
-# Default ignored files
-/shelf/
-/workspace.xml
-*.iml
 
-.idea/workspace.xml
+# IntelliJ IDEA
+.idea/
+*.iml
